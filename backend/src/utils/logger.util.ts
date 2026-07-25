@@ -31,23 +31,32 @@ const format = winston.format.combine(
   )
 );
 
-const transports = [
+// In production (Vercel serverless), filesystem is read-only — use console only.
+// In development, also write to log files.
+const isProduction = process.env.NODE_ENV === 'production';
+
+const transports: winston.transport[] = [
   new winston.transports.Console({
     format: winston.format.combine(
       winston.format.colorize({ all: true }),
       format
     ),
   }),
-  new winston.transports.File({
-    filename: 'logs/error.log',
-    level: 'error',
-    format: winston.format.json(),
-  }),
-  new winston.transports.File({
-    filename: 'logs/combined.log',
-    format: winston.format.json(),
-  }),
 ];
+
+if (!isProduction) {
+  transports.push(
+    new winston.transports.File({
+      filename: 'logs/error.log',
+      level: 'error',
+      format: winston.format.json(),
+    }),
+    new winston.transports.File({
+      filename: 'logs/combined.log',
+      format: winston.format.json(),
+    })
+  );
+}
 
 export const logger = winston.createLogger({
   level: level(),
