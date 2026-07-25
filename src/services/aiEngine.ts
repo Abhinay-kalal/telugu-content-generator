@@ -29,7 +29,10 @@ export interface GenerateOptions {
   description: string;
 }
 
-const API_BASE_URL = (import.meta as any).env?.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = 
+  (import.meta as any).env?.VITE_API_URL || 
+  (import.meta as any).env?.VITE_API_BASE_URL || 
+  'http://localhost:5000/api';
 
 // Helper to add delay for realistic AI feel
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

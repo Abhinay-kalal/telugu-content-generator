@@ -32,9 +32,11 @@ const bootstrap = async (): Promise<void> => {
     }
 
     // ─── 3. Start HTTP Server ─────────────────────────────────
-    const server = app.listen(PORT, () => {
+    const HOST = '0.0.0.0';
+    const server = app.listen(PORT, HOST, () => {
       logger.info('═══════════════════════════════════════════════');
       logger.info(`🚀 Telugu AI Copilot Backend running`);
+      logger.info(`   Host     : ${HOST}`);
       logger.info(`   Port     : ${PORT}`);
       logger.info(`   Env      : ${process.env['NODE_ENV'] ?? 'development'}`);
       logger.info(`   API      : http://localhost:${PORT}/api`);
