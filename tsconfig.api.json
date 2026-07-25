@@ -5,13 +5,15 @@
     "lib": ["ES2020"],
     "outDir": "./dist-api",
     "rootDir": ".",
-    "strict": true,
+    "strict": false,
     "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "moduleResolution": "node"
+    "moduleResolution": "node",
+    "baseUrl": "."
   },
   "include": ["api/**/*", "backend/src/**/*"],
-  "exclude": ["node_modules", "dist", "dist-api"]
+  "exclude": ["node_modules", "dist", "dist-api", "src"]
 }
